@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Lead form (demo)</title></head>
+<body>
+  <h2>Contact us</h2>
+  <form id="f">
+    <input name="name" placeholder="Name" required><br>
+    <input name="phone" placeholder="Phone" required><br>
+    <input name="email" type="email" placeholder="Email" required><br>
+    <select name="source"><option>Website</option><option>Referral</option><option>Social</option></select><br>
+    <textarea name="requirement" placeholder="Requirement"></textarea><br>
+    <button>Submit</button>
+  </form>
+  <p id="msg"></p>
+  <script>
+    // Paste your deployed Apps Script web app URL here.
+    var ENDPOINT = 'YOUR_WEB_APP_URL';
+    document.getElementById('f').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var data = Object.fromEntries(new FormData(ev.target));
+      fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (r) { document.getElementById('msg').textContent = r.ok ? 'Thanks, we will call you.' : 'Please check: ' + r.invalid.join(', '); });
+    });
+  </script>
+</body>
+</html>
